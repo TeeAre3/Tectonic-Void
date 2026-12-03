@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlatformControl : MonoBehaviour
 {
     [SerializeField] private InputActionReference platformMoveAction;
+    public event System.Action<Platform> PlatformPushed;
 
     private PlatformRider rider;
     private Platform heldPlatform;
@@ -56,6 +57,7 @@ public class PlatformControl : MonoBehaviour
         {
             ReleaseHeldPlatform();
             heldPlatform = current;
+            if (heldPlatform != null) heldPlatform.Pushed += OnHeldPlatformPushed;
         }
 
         if (heldPlatform == null) return;
@@ -67,7 +69,13 @@ public class PlatformControl : MonoBehaviour
     {
         if (heldPlatform == null) return;
 
+        heldPlatform.Pushed -= OnHeldPlatformPushed;
         heldPlatform.ReleaseHold();
         heldPlatform = null;
+    }
+
+    private void OnHeldPlatformPushed(Platform platform)
+    {
+        PlatformPushed?.Invoke(platform);
     }
 }

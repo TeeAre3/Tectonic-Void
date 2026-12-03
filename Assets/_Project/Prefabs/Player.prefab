@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4782832393814042299}
   - component: {fileID: 931374733767908434}
   - component: {fileID: 7322378708700099571}
+  - component: {fileID: 8471579666829819137}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -292,6 +293,23 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   probeDistance: 0.6
+--- !u!114 &8471579666829819137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800926509984413320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d29e13295148ce44a80bdc3df63f4a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrainMeter
+  maxStrain: 100
+  strainPerPush: 5
+  decayDelay: 1
+  decayPerSecond: 3
+  logChanges: 0
 --- !u!1 &4559603752626027393
 GameObject:
   m_ObjectHideFlags: 0
