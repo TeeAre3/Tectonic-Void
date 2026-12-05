@@ -51,8 +51,7 @@ public class Platform : MonoBehaviour
             return;
         }
 
-        Vector3 next = Vector3.MoveTowards(logicalPosition, targetPosition,
-                                           slideSpeed * Time.fixedDeltaTime);
+        Vector3 next = Vector3.MoveTowards(logicalPosition, targetPosition, slideSpeed * Time.fixedDeltaTime);
         Velocity = (next - logicalPosition) / Time.fixedDeltaTime;
 
         logicalPosition = next;
