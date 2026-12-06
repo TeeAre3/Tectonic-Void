@@ -257,7 +257,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   assistEnabled: 1
   assistRange: 3
-  assistHalfAngle: 60
+  assistHalfAngle: 90
 --- !u!114 &931374733767908434
 MonoBehaviour:
   m_ObjectHideFlags: 0
