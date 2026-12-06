@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 7322378708700099571}
   - component: {fileID: 8471579666829819137}
   - component: {fileID: 2449583947393643513}
+  - component: {fileID: 2990566918300596847}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -324,6 +325,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   moveAction: {fileID: 9197996323611862153, guid: e5e20be2fd9f4d741afd421d5b3ef808, type: 3}
   blendTime: 0.05
+--- !u!114 &2990566918300596847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800926509984413320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297aab636ad99db43bc315ff554bd6ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CorruptionBurst
+  edgePrefab: {fileID: 1741064586269379511, guid: 3b25522357bcb9d4bad3a659d5351344, type: 3}
+  edgeDepth: 0.6
+  edgeHeight: 1.5
 --- !u!1001 &2351145739519134311
 PrefabInstance:
   m_ObjectHideFlags: 0
