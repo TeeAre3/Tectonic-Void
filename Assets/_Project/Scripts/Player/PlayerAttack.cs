@@ -38,6 +38,7 @@ public class PlayerAttack : MonoBehaviour
     private readonly HashSet<Health> hitThisSwing = new HashSet<Health>();
 
     public bool IsAttacking => phase != Phase.Idle;
+    public bool Blocked { get; set; }
     private bool HasBuffered => buffered != AttackType.None && Time.time <= bufferedUntil;
 
     private void Awake()
@@ -99,7 +100,7 @@ public class PlayerAttack : MonoBehaviour
         switch (phase)
         {
             case Phase.Idle:
-                if (HasBuffered) StartAttack(buffered);
+                if (HasBuffered && !Blocked) StartAttack(buffered);
                 break;
 
             case Phase.Windup:

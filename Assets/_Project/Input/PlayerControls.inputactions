@@ -222,6 +222,17 @@
                 },
                 {
                     "name": "",
+                    "id": "2fd97f42-4da3-46ce-bd67-8fe8197d2cb2",
+                    "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlatformMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "2bc9da4c-470d-475a-a684-3ff950ccfa18",
                     "path": "<Keyboard>/q",
                     "interactions": "Tap(duration=0.3)",
@@ -312,6 +323,17 @@
                     "name": "",
                     "id": "cca81a7d-41ae-4c39-b476-bb0792497447",
                     "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Stabilize",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a7a12c07-0e90-4ca6-9f02-1f4e40568eb4",
+                    "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
