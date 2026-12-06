@@ -26,6 +26,7 @@ public class PlayerAttack : MonoBehaviour
     private PlayerMovement movement;
     private PlayerDash dash;
     private PlayerControls controls;
+    private PlayerAnimator playerAnimator;
 
     private Phase phase = Phase.Idle;
     private AttackData current;
@@ -45,6 +46,7 @@ public class PlayerAttack : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         dash = GetComponent<PlayerDash>();
         controls = new PlayerControls();
+        playerAnimator = GetComponent<PlayerAnimator>();
     }
 
     private void OnEnable()
@@ -144,6 +146,14 @@ public class PlayerAttack : MonoBehaviour
         AimAtTarget();
 
         Debug.Log(type == AttackType.Heavy ? "Heavy attack" : $"Light attack {lastIndex + 1}"); // tymczasowo
+
+        float totalDuration = current.windup + current.active + current.recovery;
+        if (playerAnimator != null)
+        {
+            if (type == AttackType.Heavy) playerAnimator.PlayHeavy(totalDuration);
+            else playerAnimator.PlayLight(lastIndex + 1, totalDuration);
+        }
+
         EnterPhase(Phase.Windup, current.windup);
     }
 

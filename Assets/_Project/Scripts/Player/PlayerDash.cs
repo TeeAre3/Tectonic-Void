@@ -24,6 +24,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
     private Rigidbody rb;
     private PlayerMovement movement;
     private PlayerControls controls;
+    private PlayerAnimator playerAnimator;
 
     private bool isDashing;
     private float dashEndTime;
@@ -46,6 +47,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
         rb = GetComponent<Rigidbody>();
         movement = GetComponent<PlayerMovement>();
         controls = new PlayerControls();
+        playerAnimator = GetComponent<PlayerAnimator>();
 
         renderers = GetComponentsInChildren<Renderer>();
         originalColors = new Color[renderers.Length];
@@ -125,6 +127,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
         dashEndTime = Time.time + dashDuration;
         nextDashTime = Time.time + dashCooldown;
         invulnerableUntil = Time.time + iFrameDuration;
+        if (playerAnimator != null) playerAnimator.PlayDash(dashDuration);
 
         movement.MovementLocked = true;
         rb.useGravity = false;
