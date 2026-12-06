@@ -1,12 +1,11 @@
-using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+public enum StabilizeDir { Up, Down, Left, Right }
 
 [RequireComponent(typeof(CorruptionBurst), typeof(StrainMeter))]
 public class Stabilizer : MonoBehaviour
 {
-    private enum Dir { Up, Down, Left, Right }
-
     [Header("Ritual")]
     [SerializeField] private int sequenceLength = 5;
     [SerializeField] private float wrongInputLockout = 0.25f;
@@ -24,7 +23,7 @@ public class Stabilizer : MonoBehaviour
     private Rigidbody rb;
     private PlayerControls controls;
 
-    private Dir[] sequence;
+    private StabilizeDir[] sequence;
     private int index;
     private bool stabilizing;
     private bool inputArmed;
@@ -33,7 +32,10 @@ public class Stabilizer : MonoBehaviour
 
     public bool IsStabilizing => stabilizing;
 
-    public event System.Action<string> PromptChanged;
+    public event System.Action<bool> HintChanged;
+    public event System.Action<StabilizeDir[]> SequenceStarted;
+    public event System.Action<int> ProgressChanged; 
+    public event System.Action WrongInput;
     public event System.Action Began;
     public event System.Action<bool> Ended;
 
@@ -99,7 +101,7 @@ public class Stabilizer : MonoBehaviour
             if (hint != hintShown)
             {
                 hintShown = hint;
-                Publish(hint ? "STABILIZE: [R] / [Y]" : "");
+                HintChanged?.Invoke(hint);
             }
             return;
         }
@@ -117,18 +119,18 @@ public class Stabilizer : MonoBehaviour
         if (!inputArmed || mag < 0.6f || Time.time < lockoutUntil) return;
 
         inputArmed = false;
-        Dir pressed = Mathf.Abs(v.x) >= Mathf.Abs(v.y)
-            ? (v.x > 0f ? Dir.Right : Dir.Left)
-            : (v.y > 0f ? Dir.Up : Dir.Down);
+        StabilizeDir pressed = Mathf.Abs(v.x) >= Mathf.Abs(v.y)
+            ? (v.x > 0f ? StabilizeDir.Right : StabilizeDir.Left)
+            : (v.y > 0f ? StabilizeDir.Up : StabilizeDir.Down);
 
         HandleInput(pressed);
     }
 
     private void Begin()
     {
-        sequence = new Dir[sequenceLength];
+        sequence = new StabilizeDir[sequenceLength];
         for (int i = 0; i < sequence.Length; i++)
-            sequence[i] = (Dir)Random.Range(0, 4);
+            sequence[i] = (StabilizeDir)Random.Range(0, 4);
 
         index = 0;
         stabilizing = true;
@@ -144,29 +146,27 @@ public class Stabilizer : MonoBehaviour
         movement.ResetExternalVelocity();
 
         Began?.Invoke();
-        UpdatePrompt();
+        SequenceStarted?.Invoke(sequence);
+        ProgressChanged?.Invoke(0);
         Debug.Log("Stabilization started");
     }
 
-    private void HandleInput(Dir pressed)
+    private void HandleInput(StabilizeDir pressed)
     {
         if (pressed == sequence[index])
         {
             index++;
-            if (index >= sequence.Length)
-            {
-                Complete();
-                return;
-            }
+            ProgressChanged?.Invoke(index);
+            if (index >= sequence.Length) Complete();
         }
         else
         {
             index = 0;
             lockoutUntil = Time.time + wrongInputLockout;
+            ProgressChanged?.Invoke(0);
+            WrongInput?.Invoke();
             Debug.Log("Stabilization: wrong input, sequence reset");
         }
-
-        UpdatePrompt();
     }
 
     private void Complete()
@@ -185,27 +185,7 @@ public class Stabilizer : MonoBehaviour
         movement.RotationLocked = false;
         attack.Blocked = false;
 
-        Publish("");
+        HintChanged?.Invoke(false);
         Ended?.Invoke(success);
     }
-
-    private void UpdatePrompt()
-    {
-        var sb = new StringBuilder();
-        for (int i = 0; i < sequence.Length; i++)
-        {
-            string glyph = sequence[i] switch
-            {
-                Dir.Up => "^",
-                Dir.Down => "v",
-                Dir.Left => "<",
-                _ => ">"
-            };
-            string color = i < index ? "#55ff55" : i == index ? "#ffee33" : "#ffffff";
-            sb.Append($"<color={color}>{glyph}</color>  ");
-        }
-        Publish(sb.ToString());
-    }
-
-    private void Publish(string text) => PromptChanged?.Invoke(text);
 }
