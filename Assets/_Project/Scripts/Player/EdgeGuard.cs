@@ -5,6 +5,10 @@ public class EdgeGuard : MonoBehaviour
     [SerializeField] private LayerMask platformMask;
     [SerializeField] private float probeDistance = 0.6f;
 
+    private PlatformRider rider;
+    public Platform RestrictTo { get; set; }
+    private void Awake() => rider = GetComponent<PlatformRider>();
+
     public Vector3 Constrain(Vector3 horizontalVelocity)
     {
         if (!enabled) return horizontalVelocity;
@@ -44,6 +48,11 @@ public class EdgeGuard : MonoBehaviour
 
     private bool HasGroundAt(Vector3 point)
     {
-        return GroundProbe.HasGround(point, platformMask);
+        if (!GroundProbe.TryGetGround(point, platformMask, out Collider ground)) return false;
+
+        bool confined = RestrictTo != null && rider != null && rider.CurrentPlatform == RestrictTo;
+        if (!confined) return true;
+
+        return ground.GetComponentInParent<Platform>() == RestrictTo;
     }
 }
