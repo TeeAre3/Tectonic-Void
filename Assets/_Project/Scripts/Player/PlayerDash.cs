@@ -39,6 +39,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
 
     public bool IsDashing => isDashing;
     public bool IsInvulnerable => Time.time < invulnerableUntil;
+    public bool Blocked { get; set; }
 
     private float DashSpeed => dashDistance / dashDuration;
 
@@ -111,7 +112,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
             return;
         }
 
-        if (Time.time <= dashRequestedUntil && Time.time >= nextDashTime)
+        if (!Blocked && Time.time <= dashRequestedUntil && Time.time >= nextDashTime)
             StartDash();
     }
 
