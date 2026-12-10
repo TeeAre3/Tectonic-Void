@@ -181,8 +181,12 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4db79683d170e6a45bb5a7352f66ab9f, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6822421255996605212, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
       propertyPath: m_Layer
@@ -353,6 +357,7 @@ MonoBehaviour:
   stopDistance: 1.8
   moveSpeed: 3
   turnSpeed: 360
+  bodyRadius: 0.3
 --- !u!114 &5506269417521675983
 MonoBehaviour:
   m_ObjectHideFlags: 0
