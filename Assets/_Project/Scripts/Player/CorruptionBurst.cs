@@ -80,7 +80,7 @@ public class CorruptionBurst : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             Transform t = tiles[i].transform;
-            centers[i] = root.InverseTransformPoint(t.TransformPoint(tiles[i].center));
+            centers[i] = t.TransformPoint(tiles[i].center) - root.position;
             halves[i] = Vector3.Scale(tiles[i].size, t.lossyScale) * 0.5f;
         }
 
@@ -124,10 +124,11 @@ public class CorruptionBurst : MonoBehaviour
             ? new Vector3(edgeDepth, edgeHeight, length)
             : new Vector3(length, edgeHeight, edgeDepth);
 
-        GameObject edge = Instantiate(edgePrefab, root);
-        edge.transform.localPosition = pos;
-        edge.transform.localRotation = Quaternion.identity;
+        GameObject edge = Instantiate(edgePrefab);
+        edge.transform.position = root.position + pos;
+        edge.transform.rotation = Quaternion.identity;
         edge.transform.localScale = scale;
+        edge.transform.SetParent(root, true);
         edges.Add(edge);
     }
 }
