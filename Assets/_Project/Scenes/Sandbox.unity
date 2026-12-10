@@ -920,6 +920,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1439035259
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2610487342373664696, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_Name
+      value: Enemy_Husk
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418655174512979202, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3618465551985386564, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1702274312}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bf33d0bfa6822bf4581db90ffc8d3a94, type: 3}
 --- !u!1 &1553368478
 GameObject:
   m_ObjectHideFlags: 0
@@ -1046,7 +1107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3355407937229234463, guid: 79790adbc552d6a49b04d11a62f05c31, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 3355407937229234463, guid: 79790adbc552d6a49b04d11a62f05c31, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1054,7 +1115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3355407937229234463, guid: 79790adbc552d6a49b04d11a62f05c31, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12
+      value: -16
       objectReference: {fileID: 0}
     - target: {fileID: 3355407937229234463, guid: 79790adbc552d6a49b04d11a62f05c31, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1496,7 +1557,7 @@ Transform:
   m_GameObject: {fileID: 1959280088}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 32, y: -0.1, z: 0}
+  m_LocalPosition: {x: 36, y: -0.1, z: 0}
   m_LocalScale: {x: 20, y: 1, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1830,3 +1891,4 @@ SceneRoots:
   - {fileID: 6797703084681208604}
   - {fileID: 1696175984}
   - {fileID: 598152507}
+  - {fileID: 1439035259}

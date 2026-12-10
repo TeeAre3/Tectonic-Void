@@ -342,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42a41bafacd10f24ca292970ff3704f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
-  target: {fileID: 0}
+  target: {fileID: 2958527030021600048, guid: d4406c7fa0e050c40ba1280f939babe3, type: 3}
   detectionRange: 20
   stopDistance: 1.8
   moveSpeed: 3
