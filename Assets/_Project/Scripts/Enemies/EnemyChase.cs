@@ -5,25 +5,30 @@ public class EnemyChase : MonoBehaviour
 {
     [Header("Target")]
     [SerializeField] private Transform target;
-    [SerializeField] private float detectionRange = 10f;
-    [SerializeField] private float stopDistance = 1.8f;
+    [SerializeField] private float detectionRange = 20f;
+    [SerializeField] private float stopDistance = 1.5f;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float turnSpeed = 360f;
-
-    [Header("Edge Detection")]
-    [SerializeField] private LayerMask platformLayer;
-    [SerializeField] private float edgeCheckDistance = 1.2f;
-    [SerializeField] private float edgeCheckDepth = 2f;
+    [SerializeField] private float bodyRadius = 0.3f;
 
     private Rigidbody body;
     private PlatformRider rider;
+    private EnemyAttack attack;
+    private Health health;
+
+    public bool CanReachTarget { get; private set; }
+    public Transform Target => target;
+    private Vector3 debugWaypoint;
+    private int debugState; 
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         rider = GetComponent<PlatformRider>();
+        attack = GetComponent<EnemyAttack>();
+        health = GetComponent<Health>();
     }
 
     private void Start()
@@ -31,89 +36,72 @@ public class EnemyChase : MonoBehaviour
         if (target == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if(player != null)
-            {
-                target = player.transform;
-            }
+            if (player != null) target = player.transform;
         }
     }
 
+    [System.Obsolete]
     private void FixedUpdate()
     {
         Vector3 velocity = body.linearVelocity;
         Vector3 horizontal = Vector3.zero;
+        CanReachTarget = false;
+        debugState = 0;
 
-        if(target != null && ShouldChase())
+        bool dead = health != null && health.IsDead;
+
+        if (!dead && target != null && InRange() &&
+            TileGraph.Instance.TryGetNext(body.position, bodyRadius, out Vector3 waypoint, out bool arrived))
         {
-            Vector3 toTarget = target.position - transform.position;
+            CanReachTarget = true;
+            debugWaypoint = waypoint;
+            debugState = arrived ? 2 : 1;
+
+            Vector3 toWaypoint = waypoint - body.position;
+            toWaypoint.y = 0f;
+            Vector3 toTarget = target.position - body.position;
             toTarget.y = 0f;
 
-            if(toTarget.magnitude > stopDistance)
+            bool busy = attack != null && attack.IsAttacking;
+            bool closeEnough = arrived && toTarget.magnitude <= stopDistance;
+
+            if (!busy && !closeEnough && toWaypoint.sqrMagnitude > 0.0001f)
+                horizontal = toWaypoint.normalized * moveSpeed;
+
+            Vector3 look = (arrived || busy) ? toTarget : toWaypoint;
+            if (look.sqrMagnitude > 0.01f)
             {
-                Vector3 direction = toTarget.normalized;
-                Vector3 walkDirection = GetWalkableDirection(direction);
-
-                horizontal = walkDirection * moveSpeed;
-
-                Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+                Quaternion targetRotation = Quaternion.LookRotation(look.normalized, Vector3.up);
                 body.MoveRotation(Quaternion.RotateTowards(
-                    body.rotation,
-                    targetRotation,
-                    turnSpeed * Time.fixedDeltaTime));
+                    body.rotation, targetRotation, turnSpeed * Time.fixedDeltaTime));
             }
         }
 
-        Vector3 platformVelocity = Vector3.zero;
-
-        if(rider != null && rider.CurrentPlatform != null)
-        {
-            platformVelocity = rider.CurrentPlatform.Velocity;
-        }
+        Vector3 platformVelocity = rider != null ? rider.PlatformVelocity : Vector3.zero;
+        platformVelocity.y = 0f;
 
         body.linearVelocity = new Vector3(
             horizontal.x + platformVelocity.x,
             velocity.y,
             horizontal.z + platformVelocity.z);
+
+
     }
 
-    private bool ShouldChase()
+    private bool InRange()
     {
-        if (rider != null && rider.CurrentPlatform == null) return false;
-
-        float distance = Vector3.Distance(transform.position, target.position);
-        return distance <= detectionRange;
-    }
-    private bool HasGroundAhead(Vector3 direction)
-    {
-        Vector3 center = transform.position + Vector3.up * 0.5f + direction * edgeCheckDistance;
-        Vector3 side = Vector3.Cross(Vector3.up, direction) * 0.3f;
-
-        return HasGroundAt(center)
-            && HasGroundAt(center + side)
-            && HasGroundAt(center - side);
+        Vector3 d = target.position - body.position;
+        d.y = 0f;
+        return d.magnitude <= detectionRange;
     }
 
-    private bool HasGroundAt(Vector3 origin)
+    private void OnDrawGizmosSelected()
     {
-        return Physics.Raycast(origin, Vector3.down, edgeCheckDepth, platformLayer, QueryTriggerInteraction.Ignore);
-    }
+        if (!Application.isPlaying) return;
 
-    private Vector3 GetWalkableDirection(Vector3 direction)
-    {
-        if (HasGroundAhead(direction)) return direction;
-
-        Vector3 alongX = new Vector3(Mathf.Sign(direction.x), 0f, 0f);
-        Vector3 alongZ = new Vector3(0f, 0f, Mathf.Sign(direction.z));
-
-        bool preferX = Mathf.Abs(direction.x) >= Mathf.Abs(direction.z);
-        Vector3 first = preferX ? alongX : alongZ;
-        Vector3 second = preferX ? alongZ : alongX;
-        float firstAmount = preferX ? Mathf.Abs(direction.x) : Mathf.Abs(direction.z);
-        float secondAmount = preferX ? Mathf.Abs(direction.z) : Mathf.Abs(direction.x);
-
-        if (firstAmount > 0.1f && HasGroundAhead(first)) return first;
-        if (secondAmount > 0.1f && HasGroundAhead(second)) return second;
-
-        return Vector3.zero;
+        Gizmos.color = debugState == 0 ? Color.red : debugState == 1 ? Color.green : Color.yellow;
+        Vector3 from = transform.position + Vector3.up * 1f;
+        Gizmos.DrawWireSphere(from, 0.25f);
+        if (debugState != 0) Gizmos.DrawLine(from, debugWaypoint + Vector3.up * 1f);
     }
 }
