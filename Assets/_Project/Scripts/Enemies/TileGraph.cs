@@ -20,10 +20,17 @@ public class TileGraph : MonoBehaviour
         }
     }
 
+    [Header("Graf")]
     [SerializeField] private float rebuildInterval = 0.2f;
-    [SerializeField] private float touchTolerance = 0.1f; 
+    [SerializeField] private float touchTolerance = 0.1f;
     [SerializeField] private float minOverlap = 0.5f;
     [SerializeField] private float tileSnapDistance = 1.0f;
+    [SerializeField] private float targetTileHysteresis = 0.4f;
+
+    [Header("Skróty po podłodze")]
+    [SerializeField] private float floorSampleStep = 0.25f;
+
+    [Header("Debug")]
     [SerializeField] private bool drawGizmos = true;
 
     private struct Link
@@ -36,6 +43,8 @@ public class TileGraph : MonoBehaviour
     private readonly List<List<Link>> links = new List<List<Link>>();
     private int[] nextToward = new int[0];
     private Vector3[] portalToward = new Vector3[0];
+    private Bounds[] liveBounds = new Bounds[0];
+    private double liveBoundsTime = -1.0;
     private int targetTile = -1;
     private Transform target;
     private float nextRebuild;
@@ -81,15 +90,25 @@ public class TileGraph : MonoBehaviour
         Rebuild();
     }
 
-    public bool TryGetNext(Vector3 position, out Vector3 waypoint, out bool arrived)
+    public bool TryGetNext(Vector3 position, float bodyRadius, out Vector3 waypoint, out bool arrived)
     {
         waypoint = position;
         arrived = false;
 
         if (target == null || targetTile < 0) return false;
+        EnsureBounds();
 
         int i = FindTile(position);
         if (i < 0 || i >= nextToward.Length || nextToward[i] < 0) return false;
+
+        float topY = liveBounds[i].max.y;
+
+        if (HasDirectFloor(position, target.position, topY, bodyRadius))
+        {
+            arrived = true;
+            waypoint = target.position;
+            return true;
+        }
 
         if (i == targetTile)
         {
@@ -101,6 +120,16 @@ public class TileGraph : MonoBehaviour
         int next = nextToward[i];
         Vector3 portal = portalToward[i];
 
+        if (next != targetTile && next < nextToward.Length && nextToward[next] >= 0)
+        {
+            Vector3 nextPortal = portalToward[next];
+            if (HasDirectFloor(position, nextPortal, topY, bodyRadius))
+            {
+                waypoint = nextPortal;
+                return true;
+            }
+        }
+
         Vector3 toPortal = portal - position;
         toPortal.y = 0f;
 
@@ -110,7 +139,7 @@ public class TileGraph : MonoBehaviour
         }
         else
         {
-            Vector3 intoNext = tiles[next].bounds.center - portal;
+            Vector3 intoNext = liveBounds[next].center - portal;
             intoNext.y = 0f;
             waypoint = portal + intoNext.normalized * 0.6f;
         }
@@ -118,22 +147,88 @@ public class TileGraph : MonoBehaviour
         return true;
     }
 
+    private bool HasDirectFloor(Vector3 from, Vector3 to, float topY, float radius)
+    {
+        Vector3 delta = to - from;
+        delta.y = 0f;
+        float dist = delta.magnitude;
+        if (dist < 0.01f) return true;
+
+        Vector3 dir = delta / dist;
+        Vector3 side = new Vector3(-dir.z, 0f, dir.x) * radius;
+        int steps = Mathf.Max(2, Mathf.CeilToInt(dist / floorSampleStep));
+
+        for (int s = 0; s <= steps; s++)
+        {
+            float t = (float)s / steps;
+            Vector3 p = from + delta * t;
+
+            if (!IsPointOnFloor(p, topY)) return false;
+
+            float along = dist * t;
+            if (along > radius && along < dist - radius)
+            {
+                if (!IsPointOnFloor(p + side, topY)) return false;
+                if (!IsPointOnFloor(p - side, topY)) return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool IsPointOnFloor(Vector3 p, float topY)
+    {
+        const float seamTolerance = 0.05f;
+
+        for (int i = 0; i < liveBounds.Length; i++)
+        {
+            Bounds b = liveBounds[i];
+            if (Mathf.Abs(b.max.y - topY) > 0.25f) continue;
+
+            float dx = Mathf.Max(b.min.x - p.x, 0f, p.x - b.max.x);
+            float dz = Mathf.Max(b.min.z - p.z, 0f, p.z - b.max.z);
+
+            if (dx <= seamTolerance && dz <= seamTolerance) return true;
+        }
+
+        return false;
+    }
+
+    private void RefreshBounds()
+    {
+        int n = tiles.Count;
+        if (liveBounds.Length != n) liveBounds = new Bounds[n];
+
+        for (int i = 0; i < n; i++)
+        {
+            liveBounds[i] = tiles[i] != null
+                ? tiles[i].bounds
+                : new Bounds(Vector3.one * 100000f, Vector3.zero);
+        }
+
+        liveBoundsTime = Time.fixedTimeAsDouble;
+    }
+
+    private void EnsureBounds()
+    {
+        if (liveBounds.Length != tiles.Count || liveBoundsTime != Time.fixedTimeAsDouble)
+            RefreshBounds();
+    }
+
     private void Rebuild()
     {
         tiles.RemoveAll(t => t == null);
+        RefreshBounds();
         int n = tiles.Count;
 
         links.Clear();
         for (int i = 0; i < n; i++) links.Add(new List<Link>());
 
-        var bounds = new Bounds[n];
-        for (int i = 0; i < n; i++) bounds[i] = tiles[i].bounds;
-
         for (int i = 0; i < n; i++)
         {
             for (int j = i + 1; j < n; j++)
             {
-                if (!TryLink(bounds[i], bounds[j], out Vector3 portal)) continue;
+                if (!TryLink(liveBounds[i], liveBounds[j], out Vector3 portal)) continue;
                 links[i].Add(new Link { to = j, portal = portal });
                 links[j].Add(new Link { to = i, portal = portal });
             }
@@ -146,7 +241,13 @@ public class TileGraph : MonoBehaviour
         }
         for (int i = 0; i < n; i++) nextToward[i] = -1;
 
-        targetTile = target != null ? FindTile(target.position) : -1;
+        int found = target != null ? FindTile(target.position) : -1;
+        if (found != targetTile && targetTile >= 0 && targetTile < n && target != null &&
+            IsNearTile(target.position, targetTile, targetTileHysteresis))
+        {
+            found = targetTile;
+        }
+        targetTile = found;
         if (targetTile < 0) return;
 
         var queue = new Queue<int>();
@@ -199,11 +300,9 @@ public class TileGraph : MonoBehaviour
         int best = -1;
         float bestSqr = tileSnapDistance * tileSnapDistance;
 
-        for (int i = 0; i < tiles.Count; i++)
+        for (int i = 0; i < liveBounds.Length; i++)
         {
-            if (tiles[i] == null) continue;
-            Bounds b = tiles[i].bounds;
-
+            Bounds b = liveBounds[i];
             if (p.y < b.min.y || p.y > b.max.y + 3f) continue;
 
             float dx = Mathf.Max(b.min.x - p.x, 0f, p.x - b.max.x);
@@ -220,14 +319,23 @@ public class TileGraph : MonoBehaviour
         return best;
     }
 
+    private bool IsNearTile(Vector3 p, int idx, float margin)
+    {
+        Bounds b = liveBounds[idx];
+        if (p.y < b.min.y || p.y > b.max.y + 3f) return false;
+
+        return p.x >= b.min.x - margin && p.x <= b.max.x + margin &&
+               p.z >= b.min.z - margin && p.z <= b.max.z + margin;
+    }
+
     private void OnDrawGizmos()
     {
         if (!drawGizmos || !Application.isPlaying) return;
 
-        for (int i = 0; i < tiles.Count && i < links.Count; i++)
+        int n = Mathf.Min(liveBounds.Length, links.Count);
+        for (int i = 0; i < n; i++)
         {
-            if (tiles[i] == null) continue;
-            Vector3 c = tiles[i].bounds.center + Vector3.up * 1.2f;
+            Vector3 c = liveBounds[i].center + Vector3.up * 1.2f;
 
             Gizmos.color = new Color(0f, 1f, 1f, 0.35f);
             foreach (Link l in links[i])
@@ -236,10 +344,10 @@ public class TileGraph : MonoBehaviour
             if (i < nextToward.Length)
             {
                 int next = nextToward[i];
-                if (next >= 0 && next != i && next < tiles.Count && tiles[next] != null)
+                if (next >= 0 && next != i && next < n)
                 {
                     Gizmos.color = Color.yellow;
-                    Gizmos.DrawLine(c, tiles[next].bounds.center + Vector3.up * 1.2f);
+                    Gizmos.DrawLine(c, liveBounds[next].center + Vector3.up * 1.2f);
                 }
             }
         }

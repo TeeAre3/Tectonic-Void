@@ -11,6 +11,7 @@ public class EnemyChase : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float turnSpeed = 360f;
+    [SerializeField] private float bodyRadius = 0.3f;
 
     private Rigidbody body;
     private PlatformRider rider;
@@ -19,6 +20,8 @@ public class EnemyChase : MonoBehaviour
 
     public bool CanReachTarget { get; private set; }
     public Transform Target => target;
+    private Vector3 debugWaypoint;
+    private int debugState; 
 
     private void Awake()
     {
@@ -43,13 +46,16 @@ public class EnemyChase : MonoBehaviour
         Vector3 velocity = body.linearVelocity;
         Vector3 horizontal = Vector3.zero;
         CanReachTarget = false;
+        debugState = 0;
 
         bool dead = health != null && health.IsDead;
 
         if (!dead && target != null && InRange() &&
-            TileGraph.Instance.TryGetNext(body.position, out Vector3 waypoint, out bool arrived))
+            TileGraph.Instance.TryGetNext(body.position, bodyRadius, out Vector3 waypoint, out bool arrived))
         {
             CanReachTarget = true;
+            debugWaypoint = waypoint;
+            debugState = arrived ? 2 : 1;
 
             Vector3 toWaypoint = waypoint - body.position;
             toWaypoint.y = 0f;
@@ -78,6 +84,8 @@ public class EnemyChase : MonoBehaviour
             horizontal.x + platformVelocity.x,
             velocity.y,
             horizontal.z + platformVelocity.z);
+
+
     }
 
     private bool InRange()
@@ -85,5 +93,15 @@ public class EnemyChase : MonoBehaviour
         Vector3 d = target.position - body.position;
         d.y = 0f;
         return d.magnitude <= detectionRange;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (!Application.isPlaying) return;
+
+        Gizmos.color = debugState == 0 ? Color.red : debugState == 1 ? Color.green : Color.yellow;
+        Vector3 from = transform.position + Vector3.up * 1f;
+        Gizmos.DrawWireSphere(from, 0.25f);
+        if (debugState != 0) Gizmos.DrawLine(from, debugWaypoint + Vector3.up * 1f);
     }
 }
