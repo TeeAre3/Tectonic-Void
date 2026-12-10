@@ -17,6 +17,7 @@ public class EnemyChase : MonoBehaviour
     private PlatformRider rider;
     private EnemyAttack attack;
     private Health health;
+    private Animator animator;
 
     public bool CanReachTarget { get; private set; }
     public Transform Target => target;
@@ -29,6 +30,7 @@ public class EnemyChase : MonoBehaviour
         rider = GetComponent<PlatformRider>();
         attack = GetComponent<EnemyAttack>();
         health = GetComponent<Health>();
+        animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -85,7 +87,10 @@ public class EnemyChase : MonoBehaviour
             velocity.y,
             horizontal.z + platformVelocity.z);
 
-
+        if(animator != null)
+        {
+            animator.SetBool("IsMoving", horizontal.sqrMagnitude > 0.01f);
+        }
     }
 
     private bool InRange()

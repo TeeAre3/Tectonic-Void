@@ -17,6 +17,7 @@ public class EnemyAttack : MonoBehaviour
     private float phaseEnd;
     private float nextAttackTime;
     private bool hitDealt;
+    private Animator animator;
 
     public bool IsAttacking => phase != Phase.Idle;
 
@@ -27,6 +28,7 @@ public class EnemyAttack : MonoBehaviour
     {
         chase = GetComponent<EnemyChase>();
         ownHealth = GetComponent<Health>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     private void FixedUpdate()
@@ -62,6 +64,7 @@ public class EnemyAttack : MonoBehaviour
                 }
                 break;
         }
+
     }
 
     private bool CanStart()
@@ -78,6 +81,12 @@ public class EnemyAttack : MonoBehaviour
     {
         hitDealt = false;
         WindupStarted?.Invoke();
+
+        if(animator != null)
+        {
+            animator.SetTrigger("Attack");
+        }
+
         Enter(Phase.Windup, attack.windup);
     }
 
