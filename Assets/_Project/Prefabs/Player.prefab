@@ -483,6 +483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Postac
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: b156e9d94c6b88f4e8e9d0d527e12d8a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4154e59d6c830a142a56b75a7d2ff198, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
