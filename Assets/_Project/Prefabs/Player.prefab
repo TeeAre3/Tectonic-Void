@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01f58e404e8eb8641bf4d70cfdde4724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dashDistance: 5
+  dashDistance: 4
   dashDuration: 0.18
   dashCooldown: 0.6
   exitSpeed: 8
