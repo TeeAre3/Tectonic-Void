@@ -105,11 +105,6 @@ public class EnemyAttack : MonoBehaviour
         hitDealt = false;
         WindupStarted?.Invoke();
 
-        if(animator != null)
-        {
-            animator.SetTrigger("Attack");
-        }
-
         Enter(Phase.Windup, attack.windup);
     }
 

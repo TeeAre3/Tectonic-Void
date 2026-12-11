@@ -23,7 +23,8 @@ public class EnemyChase : MonoBehaviour
     public bool CanReachTarget { get; private set; }
     public Transform Target => target;
     private Vector3 debugWaypoint;
-    private int debugState; 
+    private int debugState;
+    private Health targetHealth;
 
     private void Awake()
     {
@@ -42,6 +43,7 @@ public class EnemyChase : MonoBehaviour
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null) target = player.transform;
         }
+        if (target != null) targetHealth = target.GetComponent<Health>();
     }
 
     [System.Obsolete]
@@ -55,8 +57,9 @@ public class EnemyChase : MonoBehaviour
         bool dead = health != null && health.IsDead;
         bool staggered = knockback != null && knockback.IsStaggered;
         Vector3 kb = knockback != null ? knockback.Velocity : Vector3.zero;
+        bool targetDead = targetHealth != null && targetHealth.IsDead;
 
-        if (!dead && target != null && InRange() &&
+        if (!dead && !staggered && !targetDead && target != null && InRange() && 
             TileGraph.Instance.TryGetNext(body.position, bodyRadius, out Vector3 waypoint, out bool arrived))
         {
             CanReachTarget = true;
