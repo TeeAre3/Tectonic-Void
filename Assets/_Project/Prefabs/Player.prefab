@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 2449583947393643513}
   - component: {fileID: 2990566918300596847}
   - component: {fileID: -6622704129868015416}
+  - component: {fileID: -7197636612719655029}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -357,6 +358,20 @@ MonoBehaviour:
   wrongInputLockout: 0.25
   interruptOnHit: 0
   strainAfterFraction: 0.5
+--- !u!114 &-7197636612719655029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800926509984413320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a5eb8945ec53549a5d938537b71cc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KnockbackReciever
+  duration: 0.25
+  resistance: 0
 --- !u!1001 &2351145739519134311
 PrefabInstance:
   m_ObjectHideFlags: 0

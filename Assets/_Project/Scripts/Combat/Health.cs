@@ -3,17 +3,17 @@ using UnityEngine;
 
 public struct DamageInfo
 {
-    public float Ammount;
+    public float Amount;
     public Vector3 HitDirection;
     public float KnockbackForce;
     public GameObject Source;
     public bool IgnoreInvulnerability;
 
-    public DamageInfo(float ammount, Vector3 hitDirection = default, 
+    public DamageInfo(float amount, Vector3 hitDirection = default, 
                         float knockbackForce = 0f, GameObject source = null,
                         bool ignoreInvulnerability = false)
     {
-        Ammount = ammount;
+        Amount = amount;
         HitDirection = hitDirection;
         KnockbackForce = knockbackForce;
         Source = source;
@@ -64,14 +64,14 @@ public class Health : MonoBehaviour
 
     public bool TakeDamage(DamageInfo info)
     {
-        if (IsDead || info.Ammount <= 0f) return false;
+        if (IsDead || info.Amount <= 0f) return false;
         if (!info.IgnoreInvulnerability && IsInvulnerable) return false;
 
-        currentHealth = Mathf.Max(0f, currentHealth - info.Ammount);
+        currentHealth = Mathf.Max(0f, currentHealth - info.Amount);
         hitInvulnerableUntil = Time.time + iFramesAfterHit;
 
         if (logChanges)
-            Debug.Log($"{name}: -{info.Ammount} HP ({currentHealth}/{maxHealth})");
+            Debug.Log($"{name}: -{info.Amount} HP ({currentHealth}/{maxHealth})");
 
         Damaged?.Invoke(info);
         Changed?.Invoke(currentHealth, maxHealth);
