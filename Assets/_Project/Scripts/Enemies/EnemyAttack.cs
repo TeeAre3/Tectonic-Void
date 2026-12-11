@@ -10,6 +10,7 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private float cooldown = 0.8f;
     [SerializeField] private float hitboxHeightOffset = 0.5f;
     [SerializeField] private LayerMask hitMask = ~0;
+    [SerializeField] private float interruptDamage = 12f;
 
     private EnemyChase chase;
     private Health ownHealth;
@@ -20,9 +21,31 @@ public class EnemyAttack : MonoBehaviour
     private Animator animator;
 
     public bool IsAttacking => phase != Phase.Idle;
+    public AttackData Attack => attack;
 
     public event System.Action WindupStarted;
     public event System.Action HitLanded;
+    public event System.Action Interrupted;
+
+    private void OnEnable()
+    {
+        if (ownHealth != null) ownHealth.Damaged += OnDamaged;
+    }
+
+    private void OnDisable()
+    {
+        if (ownHealth != null) ownHealth.Damaged -= OnDamaged;
+    }
+
+    private void OnDamaged(DamageInfo info)
+    {
+        if (phase == Phase.Windup && info.Amount >= interruptDamage)
+        {
+            phase = Phase.Idle;
+            nextAttackTime = Time.time + cooldown;
+            Interrupted?.Invoke();
+        }
+    }
 
     private void Awake()
     {

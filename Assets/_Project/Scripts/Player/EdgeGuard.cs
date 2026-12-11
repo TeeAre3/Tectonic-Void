@@ -55,4 +55,6 @@ public class EdgeGuard : MonoBehaviour
 
         return ground.GetComponentInParent<Platform>() == RestrictTo;
     }
+
+    public bool IsConfined => RestrictTo != null && rider != null && rider.CurrentPlatform == RestrictTo;
 }

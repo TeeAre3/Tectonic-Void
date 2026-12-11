@@ -18,6 +18,7 @@ public class EnemyChase : MonoBehaviour
     private EnemyAttack attack;
     private Health health;
     private Animator animator;
+    private KnockbackReceiver knockback;
 
     public bool CanReachTarget { get; private set; }
     public Transform Target => target;
@@ -31,6 +32,7 @@ public class EnemyChase : MonoBehaviour
         attack = GetComponent<EnemyAttack>();
         health = GetComponent<Health>();
         animator = GetComponent<Animator>();
+        knockback = GetComponent<KnockbackReceiver>();
     }
 
     private void Start()
@@ -51,6 +53,8 @@ public class EnemyChase : MonoBehaviour
         debugState = 0;
 
         bool dead = health != null && health.IsDead;
+        bool staggered = knockback != null && knockback.IsStaggered;
+        Vector3 kb = knockback != null ? knockback.Velocity : Vector3.zero;
 
         if (!dead && target != null && InRange() &&
             TileGraph.Instance.TryGetNext(body.position, bodyRadius, out Vector3 waypoint, out bool arrived))
@@ -83,9 +87,9 @@ public class EnemyChase : MonoBehaviour
         platformVelocity.y = 0f;
 
         body.linearVelocity = new Vector3(
-            horizontal.x + platformVelocity.x,
+            horizontal.x + platformVelocity.x + kb.x,
             velocity.y,
-            horizontal.z + platformVelocity.z);
+            horizontal.z + platformVelocity.z + kb.z);
 
         if(animator != null)
         {

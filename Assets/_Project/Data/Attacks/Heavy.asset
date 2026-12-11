@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Heavy
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   damage: 30
-  knockbackForce: 8
+  knockbackForce: 14
   windup: 0.3
   active: 0.15
   recovery: 0.45
