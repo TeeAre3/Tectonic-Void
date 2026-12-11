@@ -10,9 +10,6 @@ public class KnockbackReceiver : MonoBehaviour
     [Header("Manekiny bez własnego ruchu")]
     [SerializeField] private bool moveBodyDirectly = false;
 
-    [Header("Debug (temporary)")]
-    [SerializeField] private bool logKnockback = true;
-
     private Health health;
     private Rigidbody rb;
     private Vector3 startVelocity;
