@@ -5,13 +5,13 @@ public static class GameFlow
 {
     public static void Restart()
     {
-        Time.timeScale = 1f;
+        GameState.SetPaused(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public static void Quit()
     {
-        Time.timeScale = 1f;
+        GameState.SetPaused(false);
         UnityEditor.EditorApplication.isPlaying = false;
     }
 }
