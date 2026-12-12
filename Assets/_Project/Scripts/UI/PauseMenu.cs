@@ -10,11 +10,12 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private Button mainMenuButton;
 
     private CanvasGroup group;
     private PlayerControls controls;
     private PlayerDeath playerDeath;
-
+    
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
@@ -23,6 +24,8 @@ public class PauseMenu : MonoBehaviour
         resumeButton.onClick.AddListener(Resume);
         restartButton.onClick.AddListener(GameFlow.Restart);
         quitButton.onClick.AddListener(GameFlow.Quit);
+
+        if (mainMenuButton != null) mainMenuButton.onClick.AddListener(GameFlow.LoadMenu);
 
         controls = new PlayerControls();
     }

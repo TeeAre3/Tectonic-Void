@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class DeathScreen : MonoBehaviour
 {
     [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
     [SerializeField] private float showDelay = 1f;
     [SerializeField] private float fadeSpeed = 2f;
 
@@ -14,13 +15,14 @@ public class DeathScreen : MonoBehaviour
     private float showAt = -1f;
     private bool shown;
 
-    private void Awake()
+    private void Awake()    
     {
         group = GetComponent<CanvasGroup>();
         group.alpha = 0f;
         group.blocksRaycasts = false;
         group.interactable = false;
         restartButton.onClick.AddListener(GameFlow.Restart);
+        if (mainMenuButton != null) mainMenuButton.onClick.AddListener(GameFlow.LoadMenu);
     }
 
     [System.Obsolete]

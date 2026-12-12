@@ -3,6 +3,14 @@ using UnityEngine.SceneManagement;
 
 public static class GameFlow
 {
+    public const string MenuScene = "MainMenu";
+
+    public static void LoadMenu()
+    {
+        GameState.SetPaused(false);
+        SceneManager.LoadScene(MenuScene);
+    }
+
     public static void Restart()
     {
         GameState.SetPaused(false);
