@@ -35,6 +35,7 @@ public class PlatformControl : MonoBehaviour
 
     private void Update()
     {
+        if (GameState.IsPaused) return;
         if (platformMoveAction == null) return;
 
         Vector2 input = platformMoveAction.action.ReadValue<Vector2>();

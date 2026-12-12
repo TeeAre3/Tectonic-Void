@@ -84,6 +84,7 @@ public class PlayerDash : MonoBehaviour, IInvulnerabilityProvider
 
     private void OnDashPerformed(InputAction.CallbackContext ctx)
     {
+        if (GameState.IsPaused) return;
         dashRequestedUntil = Time.time + inputBuffer;
     }
 
