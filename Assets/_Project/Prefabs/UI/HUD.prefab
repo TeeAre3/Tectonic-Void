@@ -39,7 +39,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 277.03, y: 68.69}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6464654039487172631
 MonoBehaviour:
@@ -262,7 +262,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 56, y: 32}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6994323645542784341
 MonoBehaviour:
@@ -436,6 +436,7 @@ GameObject:
   - component: {fileID: 5777891712302016207}
   - component: {fileID: 4643416560071943065}
   - component: {fileID: 5064455659332620430}
+  - component: {fileID: 6728364811294882143}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -458,9 +459,9 @@ RectTransform:
   - {fileID: 5391495526873526761}
   m_Father: {fileID: 1953165813589804455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -125}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 320, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5777891712302016207
@@ -545,6 +546,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6728364811294882143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854517509296468903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1130adf4bda57f45920fca9498682ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnHover
 --- !u!1 &1929439901067113620
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,6 +1289,7 @@ GameObject:
   - component: {fileID: 8721048170233557406}
   - component: {fileID: 6352142526299640680}
   - component: {fileID: 4099296655378771349}
+  - component: {fileID: 7768900638789919829}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -1385,6 +1399,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7768900638789919829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3577322951893615583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1130adf4bda57f45920fca9498682ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnHover
 --- !u!1 &4305403922558284361
 GameObject:
   m_ObjectHideFlags: 0
@@ -1397,6 +1423,7 @@ GameObject:
   - component: {fileID: 784054827807540249}
   - component: {fileID: 1337068674210466799}
   - component: {fileID: 23910800323639392}
+  - component: {fileID: 1655297449803132452}
   m_Layer: 5
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -1419,9 +1446,9 @@ RectTransform:
   - {fileID: 3850277124381365904}
   m_Father: {fileID: 1953165813589804455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -35}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 320, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &784054827807540249
@@ -1506,6 +1533,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1655297449803132452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4305403922558284361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1130adf4bda57f45920fca9498682ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnHover
 --- !u!1 &4511164349414083527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1831,6 +1870,7 @@ GameObject:
   - component: {fileID: 1245547566131222407}
   - component: {fileID: 4817798363659744699}
   - component: {fileID: 6404735650932077328}
+  - component: {fileID: 3148918389380233020}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1853,9 +1893,9 @@ RectTransform:
   - {fileID: 5709674590470005389}
   m_Father: {fileID: 1953165813589804455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -215}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 320, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1245547566131222407
@@ -1940,6 +1980,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3148918389380233020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6089237199224333060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1130adf4bda57f45920fca9498682ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnHover
 --- !u!1 &6530108017279914007
 GameObject:
   m_ObjectHideFlags: 0
@@ -2246,9 +2298,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5043467003664631475}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 24, y: -34.345}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1153852786437214199
@@ -2321,10 +2373,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5043467003664631475}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 146.515, y: -34.345}
-  m_SizeDelta: {x: 213.03, y: 44.69}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5737991455894813517
 CanvasRenderer:

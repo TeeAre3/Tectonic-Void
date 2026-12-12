@@ -27,6 +27,14 @@ public class PauseMenu : MonoBehaviour
         controls = new PlayerControls();
     }
 
+    private void Update()
+    {
+        if(!GameState.IsPaused || EventSystem.current == null) return;
+
+        if(EventSystem.current.currentSelectedGameObject == null)
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+    }
+
     [System.Obsolete]
     private void Start() => playerDeath = FindFirstObjectByType<PlayerDeath>();
 
