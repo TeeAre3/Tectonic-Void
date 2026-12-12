@@ -73,8 +73,16 @@ public class PlayerAttack : MonoBehaviour
         if (controls != null) controls.Dispose();
     }
 
-    private void OnLightAttack(InputAction.CallbackContext ctx) => Buffer(AttackType.Light);
-    private void OnHeavyAttack(InputAction.CallbackContext ctx) => Buffer(AttackType.Heavy);
+    private void OnLightAttack(InputAction.CallbackContext ctx)
+    {
+        if(GameState.IsPaused) return;
+        Buffer(AttackType.Light);
+    }
+    private void OnHeavyAttack(InputAction.CallbackContext ctx)
+    {
+        if (GameState.IsPaused) return;
+        Buffer(AttackType.Heavy);
+    }
 
     private void Buffer(AttackType type)
     {

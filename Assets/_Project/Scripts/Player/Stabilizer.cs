@@ -76,6 +76,7 @@ public class Stabilizer : MonoBehaviour
 
     private void OnStabilize(InputAction.CallbackContext ctx)
     {
+        if (GameState.IsPaused) return;
         if (stabilizing) return;
         if (!burst.IsPlayerTrapped) return;
         if (burst.CorruptedPlatform.IsMoving) return;
@@ -95,6 +96,7 @@ public class Stabilizer : MonoBehaviour
 
     private void Update()
     {
+        if (GameState.IsPaused) return;
         if (!stabilizing)
         {
             bool hint = burst.IsPlayerTrapped;

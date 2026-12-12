@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 24a5b30b7a3e276409bc710f00840167
+  - enabled: 1
     path: Assets/_Project/Scenes/Sandbox.unity
     guid: 172b1fdcb7414be429dd3c42dbf7ad15
   m_configObjects:
