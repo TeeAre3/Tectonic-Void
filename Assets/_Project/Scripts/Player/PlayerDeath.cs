@@ -5,6 +5,7 @@ public class PlayerDeath : MonoBehaviour
 {
     private Health health;
     private Rigidbody rb;
+    public bool IsDead => health.IsDead;
 
     public event System.Action Died;
 
