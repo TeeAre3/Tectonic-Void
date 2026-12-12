@@ -57,7 +57,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Pause()
     {
-        GameState.SetPaused(false);
+        GameState.SetPaused(true);
         SetVisible(true);
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(restartButton.gameObject);
