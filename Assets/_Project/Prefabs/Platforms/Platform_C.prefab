@@ -459,6 +459,7 @@ GameObject:
   - component: {fileID: 2493358565789173314}
   - component: {fileID: 7419386751245376919}
   - component: {fileID: 4346630183391161409}
+  - component: {fileID: 3124082205830288379}
   m_Layer: 3
   m_Name: Platform_C
   m_TagString: Untagged
@@ -530,6 +531,27 @@ MonoBehaviour:
   slideSpeed: 20
   skin: 0.02
   stepSize: 4
+--- !u!114 &3124082205830288379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5927295691754052219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b867c94096b10c54785d9d97e586730e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlatformEdges
+  tileSize: 4
+  surfaceOffset: 0.01
+  edgeMaterials:
+  - {fileID: 2100000, guid: 9b6ac7fadfc774b47a0e8da3b1cdd86c, type: 2}
+  - {fileID: 2100000, guid: 3c95f7e12022603408c4ec4bfa10a586, type: 2}
+  - {fileID: 2100000, guid: c607b1f8296bdec468c55b25ae060b9e, type: 2}
+  - {fileID: 2100000, guid: 60b8014cb2578fa4d8fd286e2c5c5e0d, type: 2}
+  topMaterial: {fileID: 2100000, guid: e1912b2d85f079f4eaef530575c79b67, type: 2}
+  sideMaterial: {fileID: 2100000, guid: 0a859738089bb4e468e342617b9c2aa1, type: 2}
 --- !u!1 &6974381777957046590
 GameObject:
   m_ObjectHideFlags: 0
