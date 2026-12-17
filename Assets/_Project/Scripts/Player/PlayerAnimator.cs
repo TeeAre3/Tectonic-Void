@@ -8,6 +8,8 @@ public class PlayerAnimator : MonoBehaviour
     private Animator animator;
     private PlayerDeath death;
     private bool dead;
+    public bool LocomotionFrozen { get; set; }
+
     private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
@@ -36,17 +38,18 @@ public class PlayerAnimator : MonoBehaviour
 
     private void Update()
     {
-        if (dead) return;
-        float speed = moveAction.action.ReadValue<Vector2>().magnitude;
+        float speed = LocomotionFrozen ? 0f : moveAction.action.ReadValue<Vector2>().magnitude;
         animator.SetFloat(SpeedId, speed, 0.05f, Time.deltaTime);
     }
 
+    public void PlayDrink(float duration) => PlayAction("Drink", duration);
     public void PlayLight(int step, float duration) => PlayAction("Light" + step, duration);
     public void PlayHeavy(float duration) => PlayAction("Heavy", duration);
     public void PlayDash(float duration) => PlayAction("Dash", duration);
 
     private void PlayAction(string stateName, float duration)
     {
+        if (!animator.HasState(0, Animator.StringToHash(stateName))) return;
         foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
         {
             if (clip.name == stateName && duration > 0f)
