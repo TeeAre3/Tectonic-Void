@@ -22,6 +22,7 @@ public class Stabilizer : MonoBehaviour
     private Health health;
     private Rigidbody rb;
     private PlayerControls controls;
+    private PlayerSerum serum;
 
     private StabilizeDir[] sequence;
     private int index;
@@ -49,6 +50,7 @@ public class Stabilizer : MonoBehaviour
         health = GetComponent<Health>();
         rb = GetComponent<Rigidbody>();
         controls = new PlayerControls();
+        serum = GetComponent<PlayerSerum>();
     }
 
     private void OnEnable()
@@ -81,6 +83,7 @@ public class Stabilizer : MonoBehaviour
         if (!burst.IsPlayerTrapped) return;
         if (burst.CorruptedPlatform.IsMoving) return;
         if (attack.IsAttacking || dash.IsDashing) return;
+        if (serum != null && serum.IsDrinking) return;
 
         Begin();
     }

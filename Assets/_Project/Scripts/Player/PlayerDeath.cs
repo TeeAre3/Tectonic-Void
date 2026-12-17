@@ -20,6 +20,7 @@ public class PlayerDeath : MonoBehaviour
 
     private void OnDied()
     {
+        Disable<PlayerSerum>();
         Disable<Stabilizer>();
         Disable<PlayerAttack>();
         Disable<PlayerDash>();
