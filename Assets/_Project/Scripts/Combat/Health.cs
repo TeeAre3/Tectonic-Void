@@ -80,6 +80,19 @@ public class Health : MonoBehaviour
         return true;
     }
 
+    public bool Heal(float amount)
+    {
+        if(IsDead || amount <= 0f || currentHealth >= maxHealth) return false;
+
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+
+        if(logChanges)
+            Debug.Log($"{name}: +{amount} HP ({currentHealth}/{maxHealth})");
+
+        Changed?.Invoke(currentHealth, maxHealth);
+        return true;
+    }
+    
     public bool InstaDeath()
     {
         return TakeDamage(new DamageInfo(currentHealth, Vector3.zero, 0f, null, true));
