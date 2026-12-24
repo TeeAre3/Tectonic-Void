@@ -14,6 +14,12 @@ public class Stabilizer : MonoBehaviour
     [Header("After stabilization")]
     [SerializeField, Range(0f, 1f)] private float strainAfterFraction = 0.5f;
 
+    [Header("Outro")]
+    [SerializeField] private float outroDuration = 0.6f;
+
+    private bool outro;
+    private float outroEndTime;
+
     private CorruptionBurst burst;
     private StrainMeter meter;
     private PlayerMovement movement;
@@ -31,7 +37,7 @@ public class Stabilizer : MonoBehaviour
     private bool hintShown;
     private float lockoutUntil;
 
-    public bool IsStabilizing => stabilizing;
+    public bool IsStabilizing => stabilizing || outro;
 
     public event System.Action<bool> HintChanged;
     public event System.Action<StabilizeDir[]> SequenceStarted;
@@ -69,6 +75,7 @@ public class Stabilizer : MonoBehaviour
         }
         if (health != null) health.Damaged -= OnDamaged;
         if (stabilizing) End(false);
+        else if (outro) EndOutro();
     }
 
     private void OnDestroy()
@@ -99,6 +106,7 @@ public class Stabilizer : MonoBehaviour
 
     private void Update()
     {
+        if (outro && Time.time >= outroEndTime) EndOutro();
         if (GameState.IsPaused) return;
         if (!stabilizing)
         {
@@ -176,9 +184,29 @@ public class Stabilizer : MonoBehaviour
 
     private void Complete()
     {
-        End(true);
+        stabilizing = false;
+        hintShown = false;
+
+        HintChanged?.Invoke(false);
+        Ended?.Invoke(true);
         burst.Clear(meter.Max * strainAfterFraction);
         Debug.Log("Stabilization complete");
+
+        outro = true;
+        outroEndTime = Time.time + outroDuration;
+        movement.MovementLocked = false;
+        movement.SpeedMultiplier = 0f;
+        dash.ActionLocked = true;
+    }
+
+    private void EndOutro()
+    {
+        outro = false;
+
+        movement.SpeedMultiplier = 1f;
+        movement.RotationLocked = false;
+        attack.Blocked = false;
+        dash.ActionLocked = false;
     }
 
     private void End(bool success)
