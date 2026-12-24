@@ -276,6 +276,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2929332642429190362}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3264526753163656917}
   m_SourcePrefab: {fileID: 100100000, guid: 419798ff75a48a8458d2bff74fc53231, type: 3}
 --- !u!1 &2610487342373664696 stripped
 GameObject:
@@ -415,7 +418,6 @@ MonoBehaviour:
   duration: 0.25
   resistance: 0
   moveBodyDirectly: 0
-  logKnockback: 1
 --- !u!114 &2929332642429190362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,3 +436,15 @@ MonoBehaviour:
   idleState: Idle
   speedParameter: ActionSpeed
   blendTime: 0.05
+--- !u!114 &-3264526753163656917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2610487342373664696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7fc6178087be5a43aeb6d591b042813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Crushable

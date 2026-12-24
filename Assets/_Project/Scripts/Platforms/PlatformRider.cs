@@ -55,7 +55,6 @@ public class PlatformRider : MonoBehaviour
 
     public void Carry(Vector3 delta)
     {
-        Debug.Log($"Carry {name} by {delta}");
         if (characterController != null)
         {
             characterController.Move(delta);

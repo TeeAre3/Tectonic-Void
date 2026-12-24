@@ -29,7 +29,6 @@ public class PlayerDeath : MonoBehaviour
 
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
 
-        Debug.Log("Player is dead");
         Died?.Invoke();
     }
 

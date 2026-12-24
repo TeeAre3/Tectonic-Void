@@ -46,8 +46,6 @@ public class CorruptionBurst : MonoBehaviour
             Debug.LogWarning("CorruptionBurst: No EdgePrefab, platform is blocked without tentacles");
         else
             BuildEdges(platform);
-
-        Debug.Log($"Corruption burst on {platform.name}");
     }
 
     public void Clear(float strainAfter = 0f)
@@ -63,8 +61,6 @@ public class CorruptionBurst : MonoBehaviour
 
         meter.ResetStrain(strainAfter);
     }
-
-    [ContextMenu("Clear corruption (debug)")]
     private void DebugClear() => Clear();
 
     private void BuildEdges(Platform platform)

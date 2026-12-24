@@ -132,7 +132,6 @@ public class PlayerSerum : MonoBehaviour
         }
 
         DrinkStarted?.Invoke();
-        Debug.Log("Serum: drinking");
     }
 
     private void ApplyHeal()

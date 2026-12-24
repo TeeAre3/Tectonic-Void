@@ -154,8 +154,6 @@ public class PlayerAttack : MonoBehaviour
 
         AimAtTarget();
 
-        Debug.Log(type == AttackType.Heavy ? "Heavy attack" : $"Light attack {lastIndex + 1}"); // tymczasowo
-
         float totalDuration = current.windup + current.active + current.recovery;
         if (playerAnimator != null)
         {
