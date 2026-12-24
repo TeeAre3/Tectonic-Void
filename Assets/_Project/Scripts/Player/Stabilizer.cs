@@ -161,7 +161,6 @@ public class Stabilizer : MonoBehaviour
         Began?.Invoke();
         SequenceStarted?.Invoke(sequence);
         ProgressChanged?.Invoke(0);
-        Debug.Log("Stabilization started");
     }
 
     private void HandleInput(StabilizeDir pressed)
@@ -190,7 +189,6 @@ public class Stabilizer : MonoBehaviour
         HintChanged?.Invoke(false);
         Ended?.Invoke(true);
         burst.Clear(meter.Max * strainAfterFraction);
-        Debug.Log("Stabilization complete");
 
         outro = true;
         outroEndTime = Time.time + outroDuration;
